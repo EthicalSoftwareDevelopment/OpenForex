@@ -1,5 +1,6 @@
 package core.portfolio_tracking;
 
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.GET;
@@ -25,11 +26,18 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Tracks portfolio balances and positions.
  */
+@ApplicationScoped
 @Path("/portfolio")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 @Tag(name = "Portfolio")
 public class PortfolioManager {
+    /**
+     * Demo accounts open funded, so ordinary trade sizes cannot drive the cash balance negative.
+     * Mirrors the dashboard fallback balance (DEMO_OPENING_BALANCE in frontend/server.tsx).
+     */
+    private static final double OPENING_BALANCE = 25_000d;
+
     private final Map<String, AccountState> accounts = new ConcurrentHashMap<>();
 
     @GET
@@ -282,7 +290,7 @@ public class PortfolioManager {
     }
 
     private static class AccountState {
-        private double cashBalance;
+        private double cashBalance = OPENING_BALANCE;
         private final Map<String, Double> positions = new ConcurrentHashMap<>();
         private final Map<String, Double> lastTradePrices = new ConcurrentHashMap<>();
     }

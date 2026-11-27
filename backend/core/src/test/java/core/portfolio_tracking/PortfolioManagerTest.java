@@ -27,12 +27,24 @@ public class PortfolioManagerTest {
         assertEquals(200, updateResponse.getStatus());
         assertEquals("acct-1", snapshot.getAccountId());
         assertEquals(10_000d, snapshot.getPositions().get("EURUSD"));
-        assertEquals(-6_000d, snapshot.getCashBalance());
+        // Demo accounts open with 25,000 cash, then +5,000 adjustment and -11,000 notional for the buy.
+        assertEquals(19_000d, snapshot.getCashBalance());
 
         Response getResponse = manager.getPortfolio("acct-1");
         PortfolioManager.PortfolioSnapshot loaded = (PortfolioManager.PortfolioSnapshot) getResponse.getEntity();
         assertEquals(200, getResponse.getStatus());
         assertEquals(11_000d, loaded.getGrossExposure());
+    }
+
+    @Test
+    void opensAccountsWithAFundedBalance() {
+        PortfolioManager manager = new PortfolioManager();
+        PortfolioManager.PortfolioSnapshot snapshot =
+                (PortfolioManager.PortfolioSnapshot) manager.getPortfolio("acct-fresh").getEntity();
+
+        assertEquals(25_000d, snapshot.getCashBalance());
+        assertTrue(snapshot.getPositions().isEmpty());
+        assertEquals("Portfolio is flat.", snapshot.getMessage());
     }
 
     @Test
