@@ -1,6 +1,8 @@
 # OpenForex
 Enterprise‑grade simulator with a Java backend and React frontend, replicating live forex trading. Enables strategy validation, market insight, and risk‑free practice.
 
+![OpenForex dashboard: Deno edge SSR proxying the Java core](docs/pics/Demo.png)
+
 
 ## Windows Startup
 From `C:\Dev\OpenForex\installation`, PowerShell does **not** run scripts from the current directory unless you prefix them with `./` or `\.\`.
