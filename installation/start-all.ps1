@@ -20,7 +20,7 @@ $FrontendPath = [System.IO.Path]::GetFullPath((Join-Path -Path $InvocationPath -
 
 # Default ports mapping
 $BackendPort = 9080
-$FrontendPort = 8000
+$FrontendPort = 54832
 
 # 0. Validate Deno 2 Requirement First
 try {

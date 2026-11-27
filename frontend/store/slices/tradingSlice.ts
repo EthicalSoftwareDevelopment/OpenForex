@@ -71,25 +71,28 @@ export const submitTradeOrder = createAsyncThunk(
 const tradingSlice = createSlice({
   name: "trading",
   initialState,
-  reducers: {
-    placeOrder(state, action: PayloadAction<Order>) {
-      state.activeOrders.push(action.payload);
-      state.lastTradeError = null;
-    },
-    updateOrderStatus(state, action: PayloadAction<{orderId: string, status: Order["status"]}>) {
-      const order = state.activeOrders.find(o => o.id === action.payload.orderId);
-      if (order) {
-        order.status = action.payload.status;
-      }
-    },
-    recordExecution(state, action: PayloadAction<Execution>) {
-      state.executions.push(action.payload);
-    },
-    setTradeError(state, action: PayloadAction<string>) {
-      state.lastTradeError = action.payload;
-    }
-  },
+   reducers: {
+     hydrateTrading(state, action: PayloadAction<TradingState>) {
+       return action.payload;
+     },
+     placeOrder(state, action: PayloadAction<Order>) {
+       state.activeOrders.push(action.payload);
+       state.lastTradeError = null;
+     },
+     updateOrderStatus(state, action: PayloadAction<{orderId: string, status: Order["status"]}>) {
+       const order = state.activeOrders.find(o => o.id === action.payload.orderId);
+       if (order) {
+         order.status = action.payload.status;
+       }
+     },
+     recordExecution(state, action: PayloadAction<Execution>) {
+       state.executions.push(action.payload);
+     },
+     setTradeError(state, action: PayloadAction<string>) {
+       state.lastTradeError = action.payload;
+     }
+   },
 });
 
-export const { placeOrder, updateOrderStatus, recordExecution, setTradeError } = tradingSlice.actions;
+export const { hydrateTrading, placeOrder, updateOrderStatus, recordExecution, setTradeError } = tradingSlice.actions;
 export default tradingSlice.reducer;

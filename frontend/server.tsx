@@ -1,7 +1,7 @@
 import type { Position } from "./store/slices/portfolioSlice.ts";
 
 const JAVA_BACKEND_URL = Deno.env.get("JAVA_BACKEND_URL") || "http://localhost:9080";
-const PORT = parseInt(Deno.env.get("PORT") || "8000", 10);
+const PORT = parseInt(Deno.env.get("PORT") || "54832", 10);
 
 interface MarketPriceSnapshot {
   instrument: string;

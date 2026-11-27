@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { triggerComplianceAlert, ComplianceAlert } from "../store/slices/complianceSlice.ts";
+import { applyMarketPrice } from "../store/slices/portfolioSlice.ts";
 
 export interface MarketTick {
   instrument: string;
@@ -15,7 +16,7 @@ export const useMarketFeed = () => {
   useEffect(() => {
     // Connect to the local Deno edge proxy WebSocket
     const protocol = globalThis.location?.protocol === "https:" ? "wss:" : "ws:";
-    const host = globalThis.location?.host || "localhost:8000";
+    const host = globalThis.location?.host || "localhost:54832";
     const wsUrl = `${protocol}//${host}/ws/feed`;
 
     let ws: WebSocket;
@@ -34,6 +35,8 @@ export const useMarketFeed = () => {
               const updatedHistory = [...instrumentHistory, data].slice(-100);
               return { ...prev, [data.instrument]: updatedHistory };
             });
+            // Dispatch to Redux for live price update
+            dispatch(applyMarketPrice({ instrument: data.instrument, price: data.price }));
           }
 
           if (data.type === "COMPLIANCE_ALERT") {

@@ -174,7 +174,10 @@ export const fetchDashboardStateFromBackend = async (apiBaseUrl: string): Promis
     fetchJson<PortfolioSnapshot>(`${base}/portfolio?accountId=default`),
   ]);
 
-  return buildDashboardStateFromSnapshots(marketPrices, portfolioSnapshot);
+  return buildDashboardStateFromSnapshots(
+    marketPrices as MarketPriceSnapshot[] | null,
+    portfolioSnapshot as PortfolioSnapshot | null
+  );
 };
 
 export const fetchDashboardStateFromEdge = async (endpoint = "/api/v1/dashboard"): Promise<DashboardState | null> =>
